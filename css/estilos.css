@@ -38,7 +38,6 @@
   --bg-page:       var(--color-neutral-50);
   --bg-surface:    #ffffff;
   --bg-card:       var(--bg-surface);
-  --bg-header:     var(--color-primary-700);
   --text-main:     var(--color-neutral-900);
   --text-muted:    var(--color-neutral-800);
   --text-on-brand: #ffffff;
@@ -67,6 +66,12 @@
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+  /* ===== Sesión 8: escala de capas (z-index) y fondo de overlays ===== */
+  --z-sticky:    20;
+  --z-overlay:   40;                    /* reserva: el drawer y el modal van en la Top Layer */
+  --z-modal:     50;                    /* reserva */
+  --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
 /* ===== Estilos base ===== */
@@ -123,15 +128,25 @@ a {
   color: var(--brand);
 }
 
+/* Cabecera pegajosa: conserva su hueco y se queda arriba al hacer scroll */
 header {
-  padding: 0.75rem 1rem;
-  background-color: var(--bg-header);
-  color: var(--text-on-brand);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  padding: 1rem;
+  background-color: var(--bg-surface);
+  border-block-end: 1px solid var(--border-subtle);
+  color: var(--text-main);
 
   a {
-    color: var(--text-on-brand);
+    color: var(--brand);
     font-weight: bold;
   }
+}
+
+/* Reserva espacio para que la barra inferior fija no tape la última tarjeta */
+main {
+  padding-block-end: 5rem;
 }
 
 /* ===== Componentes: barra inferior, tarjetas, badges y botones ===== */
@@ -140,6 +155,16 @@ header {
 nav {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
+
+  /* Barra inferior fija al borde de la pantalla, alineada al marco de 393 px */
+  &[aria-label="Secciones de la app"] {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    max-width: 393px;
+    margin-inline: auto;
+    z-index: var(--z-sticky);
+  }
 
   ul {                                  /* nav ul */
     list-style: none;
@@ -184,6 +209,8 @@ nav {
   overflow: hidden;                     /* recorta lo que haya dentro a la silueta curva */
   box-shadow: var(--shadow-sm);
   color: var(--text-main);
+  position: relative;                   /* marco de referencia para el badge absoluto */
+  isolation: isolate;                   /* contexto de apilamiento propio de la tarjeta */
 
   &:hover {
     box-shadow: var(--shadow-md);
@@ -192,6 +219,14 @@ nav {
   /* Primera tarjeta de cada sección (h2 + .card) */
   h2 + & {
     border-top: 2px solid var(--brand);
+  }
+
+  /* Badge flotando sobre la esquina superior izquierda de la portada */
+  .badge {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 1;
   }
 
   /* Portada: proporción de libro sin deformarse */
@@ -292,15 +327,37 @@ button[aria-label] {
   }
 }
 
-/* En la cabecera azul, el gris y el azul no se leerían: blanco y azul claro */
-header button[aria-label] {
-  color: var(--text-on-brand);
+/* Menú lateral (Overlay_Menu_Drawer) con popover, en la Top Layer */
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;               /* anula el centrado por defecto de [popover] */
+  margin: 0;
+  width: min(75vw, 295px);
+  height: 100dvh;
+  padding: 1.5rem;
+  border: 0;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
 
-  &:hover {
-    color: var(--color-primary-100);
+  &::backdrop {
+    background-color: var(--bg-backdrop);
   }
+}
 
-  &:focus-visible {
-    outline-color: var(--text-on-brand);
+/* Ventana modal nativa con <dialog>, en la Top Layer */
+.modal {
+  max-width: min(90vw, 350px);
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+
+  &::backdrop {
+    background-color: var(--bg-backdrop);
   }
 }

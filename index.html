@@ -18,7 +18,7 @@
         <path d="m20 20-4-4"></path>
       </svg>
     </button>
-    <button type="button" aria-label="Abrir menú">
+    <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
       <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 6h16"></path>
         <path d="M4 12h16"></path>
@@ -67,7 +67,9 @@
         <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
         <p class="card-author">Eva García Sáenz de Urturi</p>
         <p class="card-price">20,90 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">
+          Añadir a la cesta
+        </button>
       </article>
       <article class="card">
         <span class="badge"></span>
@@ -75,14 +77,18 @@
         <h3><a href="detalle.html">La verdad sobre el caso Harry Quebert</a></h3>
         <p class="card-author">Joël Dicker</p>
         <p class="card-price">11,95 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">
+          Añadir a la cesta
+        </button>
       </article>
       <article class="card">
         <img class="card-cover" src="img/psicoanalista.svg" alt="" width="200" height="300">
         <h3><a href="detalle.html">El psicoanalista</a></h3>
         <p class="card-author">John Katzenbach</p>
         <p class="card-price">10,95 €</p>
-        <button type="button">Añadir a la cesta</button>
+        <button type="button" commandfor="modal-cesta" command="show-modal">
+          Añadir a la cesta
+        </button>
       </article>
     </section>
   </main>
@@ -95,5 +101,27 @@
       <li><a href="perfil.html">Perfil</a></li>
     </ul>
   </nav>
+
+  <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+      ✕
+    </button>
+    <p>La Trastienda</p>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="explorar.html">Explorar</a></li>
+      <li><a href="carrito.html">Cesta</a></li>
+      <li><a href="perfil.html">Perfil</a></li>
+    </ul>
+  </aside>
+
+  <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+    <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+    <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+    <a href="carrito.html">Ir a la cesta</a>
+    <form method="dialog">
+      <button type="submit">Seguir comprando</button>
+    </form>
+  </dialog>
 </body>
 </html>
