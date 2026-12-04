@@ -59,6 +59,14 @@
   --text-xl:   1.25rem;   /* H2 (20 px) */
   --text-2xl:  1.5rem;    /* H1 (24 px) */
   --text-3xl:  1.875rem;  /* Display (30 px) */
+
+  /* ===== Sesión 7: radios de esquina y sombras de elevación ===== */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 /* ===== Estilos base ===== */
@@ -74,6 +82,13 @@ body {
   line-height: 1.5;                     /* sin unidad: cada texto lo multiplica por su tamaño */
   color: var(--text-main);
   background-color: var(--bg-page);
+}
+
+/* Medios: nunca desbordan su contenedor ni dejan hueco inferior */
+img, picture, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* Titulares: fuente display, compactos y sin palabras huérfanas */
@@ -165,11 +180,27 @@ nav {
   border: 1px solid var(--border-subtle);
   padding: 1rem;
   margin-block-end: 1rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;                     /* recorta lo que haya dentro a la silueta curva */
+  box-shadow: var(--shadow-sm);
   color: var(--text-main);
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
 
   /* Primera tarjeta de cada sección (h2 + .card) */
   h2 + & {
     border-top: 2px solid var(--brand);
+  }
+
+  /* Portada: proporción de libro sin deformarse */
+  .card-cover {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    object-position: center top;
+    background-color: var(--color-neutral-100);
   }
 
   h3 {
@@ -202,6 +233,7 @@ nav {
     cursor: pointer;
     font: inherit;                      /* Body: 16 px de la fuente del texto */
     display: inline-block;
+    border-radius: var(--radius-md);
     padding: 0.625em 1em;               /* 24 px de línea (16 × 1.5) + 10 + 10 = 44 px de alto táctil */
 
     &:hover {
@@ -217,22 +249,58 @@ article:has(.badge:not(:empty)) {
 
 /* Badges */
 .badge {
-  background-color: var(--color-accent-oklch);
-  color: var(--text-on-accent);         /* texto muy oscuro: el naranja es claro (L 0.72) */
+  /* Degradado diagonal del acento naranja; el texto azul marino contrasta ≥ 5:1 en todo el recorrido */
+  background-image: linear-gradient(135deg, var(--color-accent-oklch), oklch(0.68 0.18 45));
+  color: var(--text-on-accent);
   font-size: var(--text-xs);            /* Caption (12 px) */
   font-weight: 400;
   line-height: 1.3;
-  padding: 0.25em 0.5em;                /* em: el relleno escala con el texto del badge */
+  border-radius: 9999px;                /* forma de píldora */
+  display: inline-block;                /* un span es inline: así respeta padding y margin en los 4 lados */
+  padding: 0.25rem 0.75rem;             /* aire para que la curva no recorte el texto */
+  margin-block-end: 0.5rem;             /* separa el badge de la portada de debajo */
 
   &:empty {
     display: none;
   }
 }
 
+/* Iconos SVG en línea: toman el color del texto con currentColor */
+.icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+}
+
 /* Botones de solo icono (lupa, menú, − y +) */
 button[aria-label] {
   cursor: pointer;
-  background-color: transparent;
-  border: 1px solid currentColor;
-  color: inherit;                       /* el color del padre (blanco en el header) */
+  background: transparent;
+  border: 0;
+  color: var(--text-main);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+
+  &:hover {
+    color: var(--brand);                /* el SVG cambia de color solo, gracias a currentColor */
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* En la cabecera azul, el gris y el azul no se leerían: blanco y azul claro */
+header button[aria-label] {
+  color: var(--text-on-brand);
+
+  &:hover {
+    color: var(--color-primary-100);
+  }
+
+  &:focus-visible {
+    outline-color: var(--text-on-brand);
+  }
 }
