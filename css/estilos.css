@@ -1,5 +1,10 @@
 /* La Trastienda · hoja común para index.html y carrito.html */
 
+/* ===== Sesión 6: reset universal del modelo de caja ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 /* ===== Sesión 4: tokens de diseño (de Figma) ===== */
 :root {
   /* --- Escala primaria (azul, colores de Figma) --- */
@@ -58,7 +63,10 @@
 
 /* ===== Estilos base ===== */
 body {
-  margin: 0;
+  margin-block: 0;
+  max-width: 393px;                     /* ancho de la pantalla de Figma */
+  margin-inline: auto;                  /* centra la app en pantallas grandes */
+  padding-inline: 1rem;                 /* 16 px: márgenes laterales de la rejilla móvil */
   min-height: 100dvh;                   /* pantalla completa del móvil, sin desbordar las barras */
   font-family: var(--font-body);
   font-size: var(--text-base);          /* 1rem = 16 px, respeta el tamaño que elija el usuario */
@@ -111,10 +119,6 @@ header {
   }
 }
 
-main {
-  padding: 0 1rem;
-}
-
 /* ===== Componentes: barra inferior, tarjetas, badges y botones ===== */
 
 /* Barra inferior con anidamiento nativo */
@@ -159,6 +163,8 @@ nav {
 .card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
+  padding: 1rem;
+  margin-block-end: 1rem;
   color: var(--text-main);
 
   /* Primera tarjeta de cada sección (h2 + .card) */
@@ -195,7 +201,8 @@ nav {
     border: none;
     cursor: pointer;
     font: inherit;                      /* Body: 16 px de la fuente del texto */
-    padding: 0.5em 1em;                 /* em: el relleno escala con el texto del botón */
+    display: inline-block;
+    padding: 0.625em 1em;               /* 24 px de línea (16 × 1.5) + 10 + 10 = 44 px de alto táctil */
 
     &:hover {
       background-color: var(--brand-hover);
