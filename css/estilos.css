@@ -1,40 +1,44 @@
-/* La Trastienda · hoja común para index.html y carrito.html */
-
-/* ===== Sesión 6: reset universal del modelo de caja ===== */
+/* reset universal */
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-/* ===== Sesión 4: tokens de diseño (de Figma) ===== */
 :root {
-  /* --- Escala primaria (azul, colores de Figma) --- */
-  --color-primary-50:  #dbe5fc; /* oklch(0.92 0.033 267) */
-  --color-primary-100: #b6cbf8; /* oklch(0.84 0.067 265) */
-  --color-primary-200: #92b1f5; /* oklch(0.76 0.104 265) */
-  --color-primary-300: #6e97f2; /* oklch(0.69 0.142 265) */
-  --color-primary-400: #497dee; /* oklch(0.61 0.179 263) */
-  --color-primary-500: #2563eb; /* oklch(0.55 0.215 263)  color de marca */
-  --color-primary-600: #134ed0; /* oklch(0.48 0.209 263)  hover */
-  --color-primary-700: #0f3ea6; /* oklch(0.41 0.175 263)  active / focus */
-  --color-primary-800: #0b2f7d; /* oklch(0.34 0.138 263) */
-  --color-primary-900: #081f53; /* oklch(0.26 0.099 263) */
+  --color-primary-50:  #dbe5fc;
+  --color-primary-100: #b6cbf8;
+  --color-primary-200: #92b1f5;
+  --color-primary-300: #6e97f2;
+  --color-primary-400: #497dee;
+  --color-primary-500: #2563eb;
+  --color-primary-600: #134ed0;
+  --color-primary-700: #0f3ea6;
+  --color-primary-800: #0b2f7d;
+  --color-primary-900: #081f53;
 
-  /* --- Escala neutra (grises de Figma) --- */
-  --color-neutral-50:  #f7f8f9; /* oklch(0.98 0.002 248)  fondo de pantalla */
-  --color-neutral-100: #eff0f3; /* oklch(0.96 0.004 271) */
-  --color-neutral-200: #e8e9ec; /* oklch(0.93 0.004 271)  bordes */
-  --color-neutral-300: #e0e2e6; /* oklch(0.91 0.006 265) */
-  --color-neutral-400: #d8dae0; /* oklch(0.89 0.008 271) */
-  --color-neutral-500: #d0d3da; /* oklch(0.87 0.010 267) */
-  --color-neutral-600: #a8aebb; /* oklch(0.75 0.020 266) */
-  --color-neutral-700: #81899b; /* oklch(0.63 0.029 266) */
-  --color-neutral-800: #5e6577; /* oklch(0.51 0.030 269)  texto secundario (contraste 5,8:1 sobre blanco) */
-  --color-neutral-900: #3f444f; /* oklch(0.39 0.020 266)  texto principal (contraste 9,8:1 sobre blanco) */
+  --color-secondary-50:  #fff8d5;
+  --color-secondary-100: #fff1aa;
+  --color-secondary-200: #ffeb80;
+  --color-secondary-300: #ffe455;
+  --color-secondary-400: #ffdd2b;
+  --color-secondary-500: #ffd600;
+  --color-secondary-600: #d5b200;
+  --color-secondary-700: #aa8f00;
+  --color-secondary-800: #806b00;
+  --color-secondary-900: #554700;
 
-  /* --- Acento definido directamente en oklch (badge «Más vendido») --- */
-  --color-accent-oklch: oklch(0.72 0.17 55); /* naranja ≈ #f3821d */
+  --color-neutral-50:  #f7f8f9;
+  --color-neutral-100: #eff0f3;
+  --color-neutral-200: #e8e9ec;
+  --color-neutral-300: #e0e2e6;
+  --color-neutral-400: #d8dae0;
+  --color-neutral-500: #d0d3da;
+  --color-neutral-600: #a8aebb;
+  --color-neutral-700: #81899b;
+  --color-neutral-800: #5e6577;
+  --color-neutral-900: #3f444f;
 
-  /* --- Variables semánticas: para qué se usa cada color --- */
+  --color-accent-oklch: oklch(0.88 0.182 95);
+
   --bg-page:       var(--color-neutral-50);
   --bg-surface:    #ffffff;
   --bg-card:       var(--bg-surface);
@@ -43,92 +47,101 @@
   --text-on-brand: #ffffff;
   --text-on-accent: var(--color-primary-900);
   --border-subtle: var(--color-neutral-200);
-  --brand:         var(--color-primary-500);
+  --brand:         var(--color-primary-500); /* variable brand */
   --brand-hover:   var(--color-primary-600);
 
-  /* ===== Sesión 5: tipografía ===== */
-  --font-body:    'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif; /*inter*/
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
 
-  /* Escala tipográfica en rem (1rem = 16 px por defecto) */
-  --text-xs:   0.75rem;   /* Caption (12 px) */
-  --text-sm:   0.875rem;  /* Body Small (14 px) */
-  --text-base: 1rem;      /* Body (16 px) */
-  --text-lg:   1.125rem;  /* H3 (18 px) */
-  --text-xl:   1.25rem;   /* H2 (20 px) */
-  --text-2xl:  1.5rem;    /* H1 (24 px) */
-  --text-3xl:  1.875rem;  /* Display (30 px) */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem; /* tamaño del autor de la tarjeta */
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
 
-  /* ===== Sesión 7: radios de esquina y sombras de elevación ===== */
   --radius-md: 8px;
   --radius-lg: 12px;
 
+  /* sombras de las tarjetas */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
-  /* ===== Sesión 8: escala de capas (z-index) y fondo de overlays ===== */
-  --z-sticky:    20;
-  --z-overlay:   40;                    /* reserva: el drawer y el modal van en la Top Layer */
-  --z-modal:     50;                    /* reserva */
-  --bg-backdrop: rgb(15 23 42 / 0.55);
+  --z-sticky:    20; /* token z-sticky */
+  --z-overlay:   40;
+  --z-modal:     50;
+  --bg-backdrop: rgb(15 23 42 / 0.55); /* color del fondo oscurecido */
 }
 
-/* ===== Estilos base ===== */
 body {
   margin-block: 0;
-  max-width: 393px;                     /* ancho de la pantalla de Figma */
-  margin-inline: auto;                  /* centra la app en pantallas grandes */
-  padding-inline: 1rem;                 /* 16 px: márgenes laterales de la rejilla móvil */
-  min-height: 100dvh;                   /* pantalla completa del móvil, sin desbordar las barras */
-  font-family: var(--font-body);
-  font-size: var(--text-base);          /* 1rem = 16 px, respeta el tamaño que elija el usuario */
+  /* centra la app */
+  max-width: 393px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  min-height: 100dvh; /* altura mínima de la app */
+  font-family: var(--font-body); /*fuente del cuerpo*/
+  font-size: var(--text-base);
   font-weight: 400;
-  line-height: 1.5;                     /* sin unidad: cada texto lo multiplica por su tamaño */
+  line-height: 1.5; /* line-height sin unidad */
   color: var(--text-main);
   background-color: var(--bg-page);
 }
 
-/* Medios: nunca desbordan su contenedor ni dejan hueco inferior */
+/* regla base de imágenes */
 img, picture, svg {
   max-width: 100%;
   height: auto;
   display: block;
 }
 
-/* Titulares: fuente display, compactos y sin palabras huérfanas */
+::selection {
+  background-color: var(--color-primary-100);
+  color: var(--text-main);
+}
+
 h1, h2, h3 {
   font-family: var(--font-display);
-  line-height: 1.2;                     /* los titulares necesitan menos interlineado */
+  line-height: 1.2;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-h1 {                                    /* H1 (24 px) */
+h1 {
   font-size: var(--text-2xl);
   font-weight: 700;
 }
 
-h2 {                                    /* H2 (20 px) */
+h2 {
   font-size: var(--text-xl);
   font-weight: 700;
 }
 
-h3 {                                    /* H3 (18 px) */
+h3 {
   font-size: var(--text-lg);
   font-weight: 700;
 }
 
-/* Párrafos explicativos: longitud de lectura cómoda */
-.intro {
-  max-width: 65ch;
+/* línea debajo de los títulos */
+section > h2 {
+  &::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-block-start: 0.35rem;
+    background-color: var(--brand);
+    border-radius: 9999px;
+  }
 }
 
 a {
   color: var(--brand);
 }
 
-/* Cabecera pegajosa: conserva su hueco y se queda arriba al hacer scroll */
+/* cabecera sticky */
 header {
   position: sticky;
   inset-block-start: 0;
@@ -144,19 +157,16 @@ header {
   }
 }
 
-/* Reserva espacio para que la barra inferior fija no tape la última tarjeta */
+/* espacio para que la barra no tape */
 main {
-  padding-block-end: 5rem;
+  padding-block-end: 7rem;
 }
 
-/* ===== Componentes: barra inferior, tarjetas, badges y botones ===== */
-
-/* Barra inferior con anidamiento nativo */
 nav {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
 
-  /* Barra inferior fija al borde de la pantalla, alineada al marco de 393 px */
+  /* barra inferior fija */
   &[aria-label="Secciones de la app"] {
     position: fixed;
     inset-block-end: 0;
@@ -166,23 +176,23 @@ nav {
     z-index: var(--z-sticky);
   }
 
-  ul {                                  /* nav ul */
+  ul {
     list-style: none;
     padding: 0;
     margin: 0;
   }
-
+/*localizar pestaña styles*/
   a {
     color: var(--text-muted);
-    font-size: var(--text-sm);          /* Body Small (14 px) */
+    font-size: var(--text-sm);
     line-height: 1.4;
     text-decoration: none;
 
-    /* Sesión 2: todas las pestañas salvo la activa, en gris */
     &:not([aria-current="page"]) {
       color: var(--text-muted);
     }
 
+    /* Activa la barra inferior desde el enlace actual */    
     &[aria-current="page"] {
       color: var(--brand);
       font-weight: 700;
@@ -199,43 +209,25 @@ nav {
   }
 }
 
-/* Tarjeta de libro: solo variables semánticas */
+/* tarjeta: padding, borde y margen */
 .card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   padding: 1rem;
   margin-block-end: 1rem;
-  border-radius: var(--radius-lg);
-  overflow: hidden;                     /* recorta lo que haya dentro a la silueta curva */
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg); /* redondeo de la tarjeta */
+  overflow: hidden; /* recorta las esquinas */
+  box-shadow: var(--shadow-sm); /* sombra */
   color: var(--text-main);
-  position: relative;                   /* marco de referencia para el badge absoluto */
-  isolation: isolate;                   /* contexto de apilamiento propio de la tarjeta */
+  position: relative; /* referencia del badge */
+  isolation: isolate; /* contexto de apilamiento */
 
   &:hover {
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-md); /* sombra al pasar el ratón */
   }
-
-  /* Primera tarjeta de cada sección (h2 + .card) */
+  /*regla h2-card*/
   h2 + & {
     border-top: 2px solid var(--brand);
-  }
-
-  /* Badge flotando sobre la esquina superior izquierda de la portada */
-  .badge {
-    position: absolute;
-    inset-block-start: 0.75rem;
-    inset-inline-start: 0.75rem;
-    z-index: 1;
-  }
-
-  /* Portada: proporción de libro sin deformarse */
-  .card-cover {
-    width: 100%;
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    object-position: center top;
-    background-color: var(--color-neutral-100);
   }
 
   h3 {
@@ -249,9 +241,9 @@ nav {
     }
   }
 
-  .card-author {                        /* Body Small */
+  .card-author {
     color: var(--text-muted);
-    font-size: var(--text-sm);
+    font-size: var(--text-sm); /* tamaño del autor */
     line-height: 1.4;
   }
 
@@ -259,48 +251,116 @@ nav {
     color: var(--brand);
     font-weight: 700;
   }
+}
 
-  /* Botón «Añadir a la cesta» */
-  button {
-    background-color: var(--brand);
-    color: var(--text-on-brand);
-    border: none;
-    cursor: pointer;
-    font: inherit;                      /* Body: 16 px de la fuente del texto */
-    display: inline-block;
-    border-radius: var(--radius-md);
-    padding: 0.625em 1em;               /* 24 px de línea (16 × 1.5) + 10 + 10 = 44 px de alto táctil */
+/* botón de 44 px de alto */
+.card button,
+.btn-primary {
+  background-color: var(--brand);
+  color: var(--text-on-brand);
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  display: inline-block;
+  border-radius: var(--radius-md);
+  padding: 0.625em 1em;
 
-    &:hover {
-      background-color: var(--brand-hover);
-    }
+  /* hover del botón añadir a la cesta */
+  &:hover {
+    background-color: var(--brand-hover);
   }
 }
 
-/* Sesión 2: tarjetas que tienen un badge con texto */
+/* portadas */
+.card-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--color-neutral-100);
+}
+/* cambia el borde */
 article:has(.badge:not(:empty)) {
   border-color: var(--brand);
 }
 
-/* Badges */
+/* badge */
 .badge {
-  /* Degradado diagonal del acento naranja; el texto azul marino contrasta ≥ 5:1 en todo el recorrido */
-  background-image: linear-gradient(135deg, var(--color-accent-oklch), oklch(0.68 0.18 45));
+  background-image: linear-gradient(135deg, var(--color-accent-oklch), var(--color-secondary-600)); /* degradado */
   color: var(--text-on-accent);
-  font-size: var(--text-xs);            /* Caption (12 px) */
+  font-size: var(--text-xs);
   font-weight: 400;
   line-height: 1.3;
-  border-radius: 9999px;                /* forma de píldora */
-  display: inline-block;                /* un span es inline: así respeta padding y margin en los 4 lados */
-  padding: 0.25rem 0.75rem;             /* aire para que la curva no recorte el texto */
-  margin-block-end: 0.5rem;             /* separa el badge de la portada de debajo */
+  border-radius: 9999px; /* redondeo del badge */
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
 
+  /* badge encima de la portada */
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+
+  /* oculta los badges vacíos */
   &:empty {
     display: none;
   }
 }
 
-/* Iconos SVG en línea: toman el color del texto con currentColor */
+.badge--featured::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-end: 0.4rem;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* marco de la portada del detalle */
+.book-cover-wrap {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+
+.book-detail .card-cover {
+  width: 200px;
+}
+
+.book-author {
+  color: var(--text-muted);
+  font-size: var(--text-base);
+}
+
+.book-price {
+  color: var(--brand);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.book-synopsis {
+  max-width: 65ch; /* ancho de los párrafos */
+
+  /* capitular */
+  & > p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 2.75rem;
+    font-weight: 700;
+    line-height: 0.9;
+    float: left;
+    margin-inline-end: 0.5rem;
+    color: var(--brand);
+  }
+}
+
+/* viñetas de la ficha técnica */
+.book-specs li::marker {
+  color: var(--brand);
+  font-weight: 700;
+}
+
 .icon {
   display: inline-block;
   width: 1.25rem;
@@ -308,17 +368,17 @@ article:has(.badge:not(:empty)) {
   vertical-align: middle;
 }
 
-/* Botones de solo icono (lupa, menú, − y +) */
+/* botones de solo icono */
 button[aria-label] {
   cursor: pointer;
   background: transparent;
   border: 0;
-  color: var(--text-main);
+  color: var(--text-main); /* color del icono */
   padding: 0.5rem;
   border-radius: var(--radius-md);
 
   &:hover {
-    color: var(--brand);                /* el SVG cambia de color solo, gracias a currentColor */
+    color: var(--brand);
   }
 
   &:focus-visible {
@@ -327,12 +387,12 @@ button[aria-label] {
   }
 }
 
-/* Menú lateral (Overlay_Menu_Drawer) con popover, en la Top Layer */
+/* menú lateral */
 .drawer {
   position: fixed;
   inset-block: 0;
   inset-inline-start: 0;
-  inset-inline-end: auto;               /* anula el centrado por defecto de [popover] */
+  inset-inline-end: auto;
   margin: 0;
   width: min(75vw, 295px);
   height: 100dvh;
@@ -342,12 +402,13 @@ button[aria-label] {
   color: var(--text-main);
   box-shadow: var(--shadow-lg);
 
+  /* fondo oscuro del menú */
   &::backdrop {
     background-color: var(--bg-backdrop);
   }
 }
 
-/* Ventana modal nativa con <dialog>, en la Top Layer */
+/* ventana modal */
 .modal {
   max-width: min(90vw, 350px);
   padding: 1.5rem;
@@ -357,6 +418,7 @@ button[aria-label] {
   color: var(--text-main);
   box-shadow: var(--shadow-lg);
 
+  /* fondo oscuro del modal */
   &::backdrop {
     background-color: var(--bg-backdrop);
   }

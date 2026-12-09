@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>La Trastienda · Novela negra y thriller</title>
+  <!-- carga de las fuentes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@700&amp;display=swap" rel="stylesheet">
@@ -11,13 +12,17 @@
 </head>
 <body>
   <header>
+    <!-- enlace a la home -->
     <a href="index.html">La Trastienda</a>
+    <!-- botón de la lupa -->
     <button type="button" aria-label="Buscar">
+      <!-- icono con currentColor -->
       <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="7"></circle>
         <path d="m20 20-4-4"></path>
       </svg>
     </button>
+    <!-- botón del menú, abre el popover -->
     <button type="button" popovertarget="menu-drawer" aria-label="Abrir menú">
       <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 6h16"></path>
@@ -29,7 +34,6 @@
 
   <main>
     <h1>Novela negra y thriller</h1>
-    <p class="intro">Historias de crímenes, detectives y secretos que no podrás dejar de leer. Cada semana elegimos las novedades más esperadas y los títulos que nuestros libreros recomiendan.</p>
 
     <section>
       <h2>Novedades</h2>
@@ -41,19 +45,19 @@
       </article>
       <article class="card">
         <img class="card-cover" src="img/reina-roja.svg" alt="" width="200" height="300">
-        <h3><a href="detalle.html">Reina Roja</a></h3>
+        <h3>Reina Roja</h3>
         <p class="card-author">Juan Gómez-Jurado</p>
         <p class="card-price">21,90 €</p>
       </article>
       <article class="card">
         <img class="card-cover" src="img/chica-tren.svg" alt="" width="200" height="300">
-        <h3><a href="detalle.html">La chica del tren</a></h3>
+        <h3>La chica del tren</h3>
         <p class="card-author">Paula Hawkins</p>
         <p class="card-price">18,90 €</p>
       </article>
       <article class="card">
         <img class="card-cover" src="img/hombres-no-amaban.svg" alt="" width="200" height="300">
-        <h3><a href="detalle.html">Los hombres que no amaban a las mujeres</a></h3>
+        <h3>Los hombres que no amaban a las mujeres</h3>
         <p class="card-author">Stieg Larsson</p>
         <p class="card-price">12,95 €</p>
       </article>
@@ -64,17 +68,19 @@
       <article class="card">
         <span class="badge">Más vendido</span>
         <img class="card-cover" src="img/ciudad-blanca.svg" alt="" width="200" height="300">
-        <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
+        <h3>El silencio de la ciudad blanca</h3>
         <p class="card-author">Eva García Sáenz de Urturi</p>
         <p class="card-price">20,90 €</p>
+        <!-- abre el modal -->
         <button type="button" commandfor="modal-cesta" command="show-modal">
           Añadir a la cesta
         </button>
       </article>
       <article class="card">
+        <!-- localiza algo vacio -->
         <span class="badge"></span>
         <img class="card-cover" src="img/harry-quebert.svg" alt="" width="200" height="300">
-        <h3><a href="detalle.html">La verdad sobre el caso Harry Quebert</a></h3>
+        <h3>La verdad sobre el caso Harry Quebert</h3>
         <p class="card-author">Joël Dicker</p>
         <p class="card-price">11,95 €</p>
         <button type="button" commandfor="modal-cesta" command="show-modal">
@@ -83,7 +89,7 @@
       </article>
       <article class="card">
         <img class="card-cover" src="img/psicoanalista.svg" alt="" width="200" height="300">
-        <h3><a href="detalle.html">El psicoanalista</a></h3>
+        <h3>El psicoanalista</h3>
         <p class="card-author">John Katzenbach</p>
         <p class="card-price">10,95 €</p>
         <button type="button" commandfor="modal-cesta" command="show-modal">
@@ -95,6 +101,7 @@
 
   <nav aria-label="Secciones de la app">
     <ul>
+      <!-- pestaña activa -->
       <li><a href="index.html" aria-current="page">Inicio</a></li>
       <li><a href="explorar.html">Explorar</a></li>
       <li><a href="carrito.html">Cesta</a></li>
@@ -102,7 +109,9 @@
     </ul>
   </nav>
 
+  <!-- menú lateral -->
   <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+    <!-- cierra el menú -->
     <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
       ✕
     </button>
@@ -115,10 +124,12 @@
     </ul>
   </aside>
 
+  <!-- ventana modal -->
   <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
     <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
     <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
     <a href="carrito.html">Ir a la cesta</a>
+    <!-- cierra el modal -->
     <form method="dialog">
       <button type="submit">Seguir comprando</button>
     </form>
