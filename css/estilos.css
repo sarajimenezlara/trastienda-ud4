@@ -264,7 +264,7 @@ nav {
   display: inline-block;
   border-radius: var(--radius-md);
   padding: 0.625em 1em;
-
+  min-height: 44px; /* mínimo 44 px de alto */
   /* hover del botón añadir a la cesta */
   &:hover {
     background-color: var(--brand-hover);
